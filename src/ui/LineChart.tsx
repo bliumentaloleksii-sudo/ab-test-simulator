@@ -9,6 +9,7 @@ interface Props {
   xs: number[]
   series: Series[]
   format(value: number | null): string
+  formatTick?: (value: number) => string
   maxY?: number
   horizontal?: { value: number; label: string }
   vertical?: { x: number; label: string }
@@ -26,7 +27,7 @@ function niceTicks(max: number, count: number): number[] {
   return Array.from({ length: Math.floor(max / step + 1e-9) + 1 }, (_, i) => i * step)
 }
 
-export function LineChart({ label, xs, series, format, maxY, horizontal, vertical, highlighted }: Props) {
+export function LineChart({ label, xs, series, format, formatTick = format, maxY, horizontal, vertical, highlighted }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(640)
   const [active, setActive] = useState<number>()
@@ -74,7 +75,7 @@ export function LineChart({ label, xs, series, format, maxY, horizontal, vertica
           {niceTicks(top, 4).map((tick) => (
             <g key={tick} className="tick">
               <line x1={MARGIN.left} x2={width - MARGIN.right} y1={y(tick)} y2={y(tick)} />
-              <text x={MARGIN.left - 8} y={y(tick) + 4} textAnchor="end">{format(tick)}</text>
+              <text x={MARGIN.left - 8} y={y(tick) + 4} textAnchor="end">{formatTick(tick)}</text>
             </g>
           ))}
           {niceTicks(right, width < 480 ? 3 : 6).map((tick) => (

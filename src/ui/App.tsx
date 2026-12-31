@@ -3,6 +3,7 @@ import { checkTraffic, DEFAULT_SETUP, isSetup, type Setup } from '../domain/setu
 import { simulate } from '../domain/simulation'
 import { loadList, saveList } from '../storage/listStore'
 import { DamageNotice } from './DamageNotice'
+import { PeekScreen } from './PeekScreen'
 import { ResultScreen, type TestRun } from './ResultScreen'
 import { TrafficScreen } from './TrafficScreen'
 import { VersionEditor } from './VersionEditor'
@@ -10,7 +11,7 @@ import './styles.css'
 
 export const SETUP_KEY = 'ab-test.setup'
 
-const TABS = { versions: 'Версії', traffic: 'Трафік', result: 'Результат' } as const
+const TABS = { versions: 'Версії', traffic: 'Трафік', result: 'Результат', peek: 'Підглядання' } as const
 type Tab = keyof typeof TABS
 const TAB_KEYS = Object.keys(TABS) as Tab[]
 
@@ -75,6 +76,7 @@ export function App() {
             <button className="primary" onClick={() => setTab('traffic')}>Перейти до трафіку</button>
           </div>
         ))}
+        {tab === 'peek' && <PeekScreen />}
       </main>
     </div>
   )

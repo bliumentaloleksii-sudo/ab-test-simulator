@@ -74,3 +74,20 @@ describe('симулятор', () => {
     expect(screen.getByRole('alert').textContent).toContain('пошкоджено')
   })
 })
+
+describe('підглядання', () => {
+  it('серія A/A-тестів показує, що підглядання помиляється частіше', () => {
+    render(<App />)
+    tab('Підглядання')
+    fireEvent.click(screen.getByRole('button', { name: /^Запустити 1.000 тестів$/ }))
+    const [once, ever] = [...document.querySelectorAll('.bars strong')].map((el) => parseFloat(el.textContent!.replace(',', '.')))
+    expect(once).toBeLessThan(8)
+    expect(ever).toBeGreaterThan(once! * 2)
+  })
+  it('неправильне число пояснює помилку замість графіка', () => {
+    render(<App />)
+    tab('Підглядання'); fill('Відвідувачів разом', '150')
+    expect(screen.getByText(/Кратне 100/)).toBeTruthy()
+    expect(document.querySelector('svg')).toBeNull()
+  })
+})
